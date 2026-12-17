@@ -145,7 +145,7 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:1px solid curr
 footer{display:grid;grid-template-columns:auto 1fr auto;gap:2rem;padding:3.5vw 6vw;letter-spacing:.13em}
 footer nav,.credit{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 2.5vw}
 footer nav{justify-content:center}
-footer img{height:auto}
+footer .wordmark{height:auto}
 footer button{letter-spacing:inherit;text-transform:inherit}
 footer nav a,footer button,footer>a{display:inline-flex;align-items:center;min-height:44px}
 .credit{grid-column:1/-1;justify-content:space-between;padding-top:1.5rem;border-top:1px solid #5514262e;font-size:9px}
@@ -201,7 +201,7 @@ footer nav a,footer button,footer>a{display:inline-flex;align-items:center;min-h
 @media(max-width:760px){
  footer nav{display:grid;justify-content:start;gap:0}
  footer nav a,footer button{font-size:11px;justify-self:start}
- footer img{width:min(35vw,150px)}
+ footer .wordmark{width:min(35vw,150px)}
 }
 @media(max-width:370px){
  #rings .product{min-height:214px;height:40svh}
@@ -228,3 +228,10 @@ footer nav a,footer button,footer>a{display:inline-flex;align-items:center;min-h
 .down span,#instruction button{display:grid;place-items:center;place-content:center;letter-spacing:0;line-height:1}
 .circle-arrow{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 @media(max-width:760px){.down .circle-arrow{width:16px;height:16px}}
+
+/* Preserve brand ink and the light photographic sets across system themes. */
+:root{color-scheme:light dark}
+body,header,#home,#gift,#films,#rings .product,.editorial div{color-scheme:only light;color:var(--wine)}
+.wordmark{display:block;width:100%;aspect-ratio:1920/819;background:currentColor;-webkit-mask:url(logo.svg) center/contain no-repeat;mask:url(logo.svg) center/contain no-repeat}
+#space.dark .prelude{color:#fff3e3}
+header:not(.away)::before{content:"";position:absolute;inset:0 calc(50% - 50vw) -40%;pointer-events:none;z-index:-1;background:linear-gradient(#fff3e585,transparent)}

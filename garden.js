@@ -169,7 +169,7 @@ cv.onpointercancel=cv.onlostpointercapture=()=>grab=null;
 function cosmos({w,h,c},t,p,dt){
  let night=step(p,.04,.38),lift=step(p,.16,.44),spread=step(p,.4,.72),phone=w<761;
  cv.parentElement.classList.toggle('dark',night>.53);
- $('.haze').style.opacity=night;$('.prelude').style.color=night>.53?'#fff3e3':'#551426';$('.prelude').style.opacity=(1-zoom)*(1-.9*sin(night*Math.PI));tool.style.opacity=spread;tool.inert=spread<.5;cv.style.pointerEvents=spread<.45?'none':'auto';
+ $('.haze').style.opacity=night;$('.prelude').style.opacity=(1-zoom)*(1-.9*sin(night*Math.PI));tool.style.opacity=spread;tool.inert=spread<.5;cv.style.pointerEvents=spread<.45?'none':'auto';
  if(selected>=0&&p<.57)focusOn(-1);
  zoom=mix(zoom,selected<0?0:1,reduce?1:1-Math.exp(-dt*6));
  if(!grab&&Math.abs(drift)>.1){drift*=Math.exp(-dt*9);if(selected>=0)turn+=drift*.13;else orbit+=drift*.004}
@@ -347,6 +347,15 @@ for(const el of all('img[srcset], #photo'))el.addEventListener('error',()=>{
  if(el.hasAttribute('srcset'))el.removeAttribute('srcset')
 });
 
+const evening=matchMedia('(prefers-color-scheme: dark)');
+const darkPanels=[$('#worlds'),sky,$('#rings .copy'),$('footer')];
+function menuOverDark(){
+ const x=innerWidth*.05+24;
+ return darkPanels.some(el=>{
+  const r=el.getBoundingClientRect();
+  return r.left<=x&&r.right>x&&r.top<=35&&r.bottom>35;
+ });
+}
 let last=0;
 function render(now){
  requestAnimationFrame(render);let t=reduce?0:now/1000,dt=Math.min(.07,(now-last)/1000);last=now;
@@ -355,7 +364,7 @@ function render(now){
  let a=progress(intro),p=progress(sky),g=progress(gift);
  opening(a,t,dt);
  updateStories(progress(films));
- topBar.classList.toggle('night',p!==null&&p>.32&&sky.getBoundingClientRect().bottom>80);
+ topBar.classList.toggle('night',evening.matches?menuOverDark():p!==null&&p>.21&&sky.getBoundingClientRect().bottom>35);
  if(a!==null && a>.07)load(6);
  if(sky.getBoundingClientRect().top<innerHeight*1.5){load(0);if(!jewelPhoto.src)jewelPhoto.src='4-1600.webp'}
  if(p!==null)cosmos(surfaces[2],t,p,dt);

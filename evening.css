@@ -1,0 +1,15 @@
+/* Warm dark surfaces. Keep the exact photography, metal and gem colours. */
+:root{--espresso:#24191d;--porcelain:#fff1e3;--blush:#ebc6ba}
+#worlds,#space,#rings,footer,dialog{color-scheme:dark;background:var(--espresso);color:var(--porcelain)}
+#worlds{background:linear-gradient(#302024,#24191d 64%,#17131a)}
+#space{background:#17131a}
+#space:not(.dark) #shopGems,#shopGems,header.night #index{color:var(--porcelain)}
+#worlds small,#rings .copy small,.credit{color:var(--blush)}
+#listing{background:var(--blush);color:#411525}
+#listing:hover,#listing:focus-visible{background:var(--porcelain)}
+#menu .close{color:var(--porcelain);filter:drop-shadow(0 1px 2px #210e14)}
+.credit{border-color:#ebc6ba45}
+#awakening:before{background:linear-gradient(90deg,#ffe8d7b8,transparent 56%),linear-gradient(0deg,#ffe8d6b8,transparent 22%,transparent 77%,#ffead686)}
+#journey{background:#f7e9db}
+#journey .room{opacity:.32}
+#journey .atelier{background:linear-gradient(90deg,#fff0e18a,transparent 55%)}
