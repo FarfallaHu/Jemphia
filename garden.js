@@ -314,10 +314,26 @@ worlds.forEach((a,i)=>{
  a.onpointerenter=a.onfocus=start;a.onpointerleave=a.onblur=stop;
  new IntersectionObserver(([e])=>{if(!e.isIntersecting)stop();else if(innerWidth<=760)start()},{threshold:.46}).observe(a)
 });
-const links=all('.folio a'),portraits=['peony.webp','seq/6.webp','9-800.webp','seq/1.webp','6-800.webp','gift.webp','duo.webp','alex.webp'].map((src,i)=>{
- const im=new Image();im.dataset.src=src;im.alt='';$('#menu aside').append(im);let link=links[i];link.onpointerenter=link.onfocus=()=>preview(i);return im
+const links=all('.folio a');
+const portraits=['peony.webp','seq/6.webp','9-1600.webp','seq/1.webp','6-1600.webp','gift.webp','duo.webp','alex.webp'].map((src,i)=>{
+ const frame=document.createElement('div'), im=new Image();
+ frame.className='portrait';im.alt='';im.dataset.src=src;
+ frame.append(im);$('#menu aside').append(frame);
+ links[i].onpointerenter=links[i].onfocus=()=>preview(i);
+ return frame;
 });
-function preview(i){portraits.forEach((im,j)=>{if(i===j&&!im.src)im.src=im.dataset.src;im.classList.toggle('show',i===j);links[j].classList.toggle('show',i===j)})}
+function preview(i){
+ portraits.forEach((frame,j)=>{
+  const im=frame.firstElementChild;
+  if(i===j&&!im.src){
+   im.src=im.dataset.src;
+   if([0,6,7].includes(i))frame.style.setProperty('--scene','url("'+im.dataset.src+'")');
+  }
+  frame.classList.toggle('show',i===j);
+  links[j].classList.toggle('show',i===j);
+ });
+ menu.dataset.preview=String(i+1);
+}
 $('#index').onclick=()=>{menu.showModal();preview(0)};
 const topBar=$('header');
  prepareStory(0);
