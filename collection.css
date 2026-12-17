@@ -1,0 +1,230 @@
+/* Navigation */
+#menu .close,header.away #index{background:transparent;border-radius:0;box-shadow:none}
+header.away #index{width:48px;height:48px;padding:10px;justify-content:center}
+header.away #index span{width:26px!important}
+header.night #index{color:var(--cream)}
+#menu .close{font-size:0;top:4vh;right:4vw;color:#521a27}
+#menu .close:before,#menu .close:after{content:'';position:absolute;top:50%;left:10px;width:28px;height:1.5px;background:currentColor;transform:rotate(45deg);transition:transform .4s}
+#menu .close:after{transform:rotate(-45deg)}
+#menu .close:hover:before{transform:rotate(135deg)}
+#menu .close:hover:after{transform:rotate(45deg)}
+#menu .folio{top:56%}
+#menu .folio a{font-size:min(3.9vw,6.5svh);line-height:1.35}
+#menu .folio a:last-child{font-style:italic;font-size:min(3.25vw,5.4svh);margin-top:1svh}
+#menu .folio a:last-child:before{font-style:normal}
+#menu .folio a:last-child:hover{font-style:italic}
+#menu aside img:nth-child(5){scale:1.24}
+#moth.over-petal{filter:none}
+#petal{top:0;left:0;width:148%;height:212%;max-width:none;object-fit:fill;filter:blur(clamp(3px,.33vw,6px)) sepia(.14);pointer-events:none}
+@media(max-aspect-ratio: 3/2){#petal{object-fit:cover;object-position:55% center}}
+a:focus-visible,button:focus-visible,canvas:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+#rings{background:#fcf7f1}
+#rings .product{background:#f8f6f2}
+#rings #photo{width:min(137%,133svh,1350px);height:auto;scale:1;mix-blend-mode:multiply}
+#enlarge{background:radial-gradient(ellipse,#fff 20%,#fcf7f1 74%)}
+#photo{mask-image:radial-gradient(ellipse 48% 37% at center,black 62%,transparent 99%)}
+#rings .copy{padding:5svh 4.6vw}
+#rings .copy h2{font-size:min(6.6vw,12.4svh);margin:4svh 0}
+#rings #tone{margin:4svh 0 16px}
+#rings #variants button{margin:12px 0}
+.actions,.storyLinks{display:flex;gap:2vw;flex-wrap:wrap;align-items:center;margin-top:4svh}
+.actions .under,.storyLinks a,#listing,#giftBuy{font:italic clamp(18px,1.55vw,25px) C;margin:0;display:inline-block;width:max-content;padding:7px 0;border-bottom:1px solid}
+
+#listing,.storyLinks a:last-child{font:500 11px Arial;letter-spacing:.13em;text-transform:uppercase;color:#fff9ef;background:var(--wine);padding:18px 23px;border:0;transition:background .4s}
+#listing:hover,.storyLinks a:last-child:hover{background:#853047}
+
+#giftPhoto{mask-image:linear-gradient(90deg,transparent,black 16%)}
+#box{width:min(52vw,840px,105svh);right:27%;translate:50% -50%;filter:drop-shadow(0 17px 14px #6e17251c)}
+/* Three films after the gift */
+#films{height:330svh}
+#films .pin{background:var(--wash);transition:background .75s}
+#world,#world video{position:absolute;inset:0;pointer-events:none}
+#world video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .82s;object-position:50% 50%}
+#world video.active{opacity:1}
+#world video:not(.alex){left:30%;width:70%;mask-image:linear-gradient(90deg,transparent,#000 26%)}
+#world video.alex{object-position:67% center}
+#world:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fff6eee6,#fff7f2a1 34%,transparent 62%),linear-gradient(0deg,#fff5e9d4,transparent 25%)}
+#films article{left:7vw;top:49%;translate:0 -50%;width:42%}
+#films article small{font-size:clamp(10px,.79vw,13px)}
+#films h2{font-size:min(8.2vw,15svh)}
+#films p{font-size:clamp(21px,1.85vw,32px);margin-top:1.55rem}
+#chapters{position:absolute;left:50%;translate:-50%;bottom:4.2svh;display:flex;gap:5vw;white-space:nowrap}
+#chapters button,#motion{font:12px Arial;letter-spacing:.14em;text-transform:uppercase;min-height:44px;border-bottom:1px solid transparent}
+#chapters button[aria-pressed=true]{border-color:currentColor}
+#motion{position:absolute;right:4vw;bottom:4.2svh;width:44px;font-size:18px}
+@media(max-width:760px){
+ #shop{font-size:0;gap:0}
+ #shop:after{content:'Etsy ↗';font:11px Arial;letter-spacing:.08em}
+ #menu .folio{top:64%}
+ #menu .folio a,#menu .folio a:last-child{font-size:min(8.9vw,5.2svh);line-height:1.38}
+ #menu .close{top:1.5svh}
+ #rings .copy{padding:5svh 7vw 7svh}
+ #rings .product{height:min(48svh,106vw);min-height:292px}
+ #rings #photo{width:min(142%,68svh)}
+ #rings .copy h2{font-size:14vw;margin:18px 0}
+ #rings #tone{font-size:20px;margin-top:20px}
+ .actions,.storyLinks{gap:18px;margin-top:2.5svh}
+ #listing,.storyLinks a:last-child{font-size:10px;padding:15px 14px}
+ .actions .under,.storyLinks a{font-size:17px}
+ #giftPhoto{mask-image:linear-gradient(transparent,black 17%)}
+ #box{top:65%;right:50%;width:min(108%,65svh)}
+
+ #gift article{top:10svh}
+
+ #films article{left:0;right:0;top:10svh;width:100%;translate:none;padding:0 4vw}
+ #films article small{margin-bottom:2svh;font-size:9px}
+ #films h2{font-size:min(14vw,8.3svh)}
+ #films p{font-size:clamp(17px,5vw,22px);margin-top:1.7svh}
+ .storyLinks{justify-content:center}
+ #world{inset:36% 0 6%;mask-image:linear-gradient(transparent,black 19%,black 86%,transparent)}
+ #world video:not(.alex){left:0;width:100%;mask:none}
+ #world video.alex{object-position:78% center}
+ #world video.aqua{height:86%;mask-image:linear-gradient(black 78%,transparent)}
+ #world:after{display:none}
+ #chapters{bottom:1.5svh;gap:5vw}
+ #chapters button{font-size:11px;letter-spacing:.06em}
+ #motion{top:12px;bottom:auto;right:3vw}
+ footer #footerShop{display:inline-flex}
+}
+@media(max-height:580px){
+ #menu .folio a,#menu .folio a:last-child{font-size:min(4.9svh,8vw)}
+ #films article{top:13svh}
+ #films article small{display:none}
+ #films .storyLinks{margin-top:1svh}
+ #world{top:40%}
+}
+@media(max-height:580px) and (orientation:landscape){
+ #films article{top:45%;translate:0 -50%;width:48%;text-align:left}
+ #world{inset:0 0 0 42%;mask-image:linear-gradient(90deg,transparent,black 20%)}
+ .storyLinks{justify-content:flex-start}
+ #menu aside{inset:0 0 0 50%}
+ #menu .folio{width:45%;top:50%}
+}
+
+/* Gemstone gallery */
+.gemNav{bottom:max(1.8svh,env(safe-area-inset-bottom))}
+.gemNav{position:absolute;inset-inline:0;text-align:center;pointer-events:none}
+.gemNav #controls,.gemNav #detail{position:static}
+#space:not(.dark) #shopGems{color:var(--wine)}
+#shopGems{display:inline-flex;align-items:center;gap:.65em;pointer-events:auto;min-height:44px;margin-top:clamp(0px,1svh,12px);color:#efd1b4;font:italic 20px C,serif;text-decoration:none}
+#shopGems span{font:14px Arial;transition:transform .25s}
+#shopGems:hover,#shopGems:focus-visible{color:#fff6ec}
+#shopGems:hover span{transform:translate(2px,-2px)}
+@media(max-width:760px){#shopGems{font-size:18px}}
+@media(max-height:700px){#controls button,#cuts{margin-top:0}#shopGems{margin-top:0}.gemNav{bottom:env(safe-area-inset-bottom,0px)}}
+@media(max-height:500px) and (min-width:540px){#controls small{display:none}#cuts{display:flex;justify-content:space-evenly}#controls button{font-size:16px}}
+
+/* Shared interaction timing. Text links retain their resting underline treatment. */
+:root{--ease-out:cubic-bezier(.22,.68,.24,1);--response:360ms var(--ease-out);--cta:clamp(20px,1.55vw,25px)}
+#home .under,#gift .under,.actions .under,#discover,#match,#about .under{
+ display:flex;align-items:center;justify-content:space-between;position:relative;
+ width:max-content;gap:.85em;border:0;min-height:44px;padding:.32em 0;
+ font:italic var(--cta)/1.18 C,Georgia,serif;letter-spacing:normal
+}
+#gift .under{width:7.25em}
+#gift #unwrap{margin-top:4svh}
+#gift #giftBuy{margin-top:1svh}
+#unwrap i,.under b{display:grid;place-items:center;width:1em;height:1em;font:normal .72em/1 Arial;flex:none;position:relative}
+#unwrap i:before,#unwrap i:after{content:"";position:absolute;background:currentColor;width:.84em;height:1.4px;transition:transform var(--response)}
+#unwrap i:after{transform:rotate(90deg)}
+#unwrap[aria-expanded=true] i:after{transform:rotate(0deg)}
+.under:after{transform-origin:left;transition:transform var(--response)}
+.under,#shop,#shopGems,#original,footer a,footer button,#cuts button,#views button,#designs button,#chapters button,#variants button,#detail button,#motion,.folio a{
+ transition:color var(--response),opacity var(--response),translate var(--response),border-color var(--response)
+}
+.under b,#shopGems span{transition:translate var(--response),transform var(--response)}
+#listing,#storyBuy{transition:background var(--response)}
+.folio a:after{transition:scale var(--response)}
+@media(hover:hover) and (pointer:fine){
+ .under:hover:after{transform:scaleX(.45)}
+ .under:hover b{translate:2px -2px}
+ .actions .under:hover b,#journey .under:hover b{translate:0 2px}
+ #shop:hover,#original:hover,footer :is(a,button):hover,#views button:hover,#designs button:hover,#chapters button:hover,#variants button:hover,#motion:hover,#shopGems:hover,#cuts button:hover,#detail button:hover{translate:0 -2px}
+}
+.under:focus-visible:after{transform:scaleX(.45)}
+footer{display:grid;grid-template-columns:auto 1fr auto;gap:2rem;padding:3.5vw 6vw;letter-spacing:.13em}
+footer nav,.credit{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 2.5vw}
+footer nav{justify-content:center}
+footer img{height:auto}
+footer button{letter-spacing:inherit;text-transform:inherit}
+footer nav a,footer button,footer>a{display:inline-flex;align-items:center;min-height:44px}
+.credit{grid-column:1/-1;justify-content:space-between;padding-top:1.5rem;border-top:1px solid #5514262e;font-size:9px}
+#about{margin:auto;width:min(90vw,580px);height:auto;max-height:88svh;padding:clamp(28px,5vw,60px)}
+#about h2{font-size:clamp(36px,5vw,60px);margin-top:16px}
+#about p{font-size:20px;line-height:1.35;margin-top:1.2em}
+#about button{position:absolute;top:6px;right:8px;width:44px;height:44px;font:24px Arial}
+#about .under{margin-top:1em}
+#views button,#designs button,#variants button{min-height:40px}
+@media(max-width:960px){
+ footer{grid-template-columns:auto auto;gap:12px;padding:25px 6vw;font-size:10px}
+ footer nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:4px 16px}
+ footer>a:last-of-type{justify-self:end}
+ .credit{padding-top:14px;gap:8px;font-size:8px}
+}
+@media(max-width:760px){
+ :root{--cta:18px}
+ #gift .under{margin-inline:auto}
+ #gift #unwrap{margin-top:1.4svh}
+ #gift #giftBuy{margin-top:2px}
+ #gift article{top:7svh}
+ #giftPhoto{inset:38% 0 0}
+ #home #journey .under{font-size:16px;gap:.4em}
+ #home #awakening .under{margin-inline:auto}
+ #rings #variants button{margin:3px 0}
+ #rings #tone{margin:14px 0 8px}
+ #rings .copy{padding:3svh 6vw 6svh}
+ #rings .copy h2{margin:12px 0}
+ #rings .product{min-height:236px;height:min(43svh,108vw)}
+ #designs{justify-content:space-between;gap:4px}
+ .actions,.storyLinks{gap:12px}
+}
+@media(max-width:360px){
+ :root{--cta:17px}
+ #gift h2{font-size:12vw}
+ #box{top:70%}
+ #giftPhoto{inset:43% 0 0}
+ #listing,#storyBuy{padding-inline:11px}
+ #designs{letter-spacing:.1em}
+ #chapters{gap:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #gift article{top:50%;translate:0 -50%;left:6vw;right:auto;width:38%;text-align:left}
+ #gift h2{font-size:9svh}
+ #gift .under{margin-inline:0}
+ #giftPhoto{inset:0 0 0 48%;mask-image:linear-gradient(90deg,transparent,black 19%)}
+ #box{top:54%;right:25%;width:min(53vw,100svh)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation:none!important;transition:none!important}
+}
+@media(max-width:760px){
+ footer nav{display:grid;justify-content:start;gap:0}
+ footer nav a,footer button{font-size:11px;justify-self:start}
+ footer img{width:min(35vw,150px)}
+}
+@media(max-width:370px){
+ #rings .product{min-height:214px;height:40svh}
+ #rings .copy{padding-top:2svh}
+ #rings .actions{margin-top:10px}
+}
+
+#journey .under{text-transform:none}
+#journey .under b{border:0;border-radius:0}
+
+@media(max-height:680px){
+ .gemNav #detail h2{font-size:min(8vw,6svh);margin:3px 0 6px}
+ .gemNav #detail>button{margin:3px 12px}
+ .gemNav #match{margin:0 auto;min-height:34px}
+ .gemNav #colors button{margin-bottom:7px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .gemNav #detail{display:grid;grid-template-columns:1fr 1fr;align-items:center;width:96%;margin:auto}
+ .gemNav #detail small{display:none}
+ .gemNav #detail #match{grid-column:1/-1}
+}
+
+/* Identical stroke geometry and a shared centre at (10,10). */
+.down span,#instruction button{display:grid;place-items:center;place-content:center;letter-spacing:0;line-height:1}
+.circle-arrow{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+@media(max-width:760px){.down .circle-arrow{width:16px;height:16px}}

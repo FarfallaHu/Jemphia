@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jemphia.com/sitemap.xml

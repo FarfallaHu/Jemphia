@@ -1,0 +1,102 @@
+/* Shared opening stage */
+#home{height:340svh;pointer-events:auto}
+#home .pin{background:#fff6e9}
+#home .pin:before{display:none}
+#awakening,#journey,.atelier{position:absolute;inset:0;isolation:isolate}
+#awakening{background:linear-gradient(125deg,#fff5e5,#ffdec5)}
+#journey{height:auto;margin:0;visibility:hidden;background:#fff9ef}
+#light{top:171svh}
+#home .photo{inset:0;background-position:66% center;transform-origin:69% 62%;mask-image:none;will-change:transform}
+#awakening:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff4e1bb,transparent 51%),linear-gradient(0deg,#ffe9d68c,transparent 16%,transparent 80%,#fff6e657)}
+#home #awakening article{animation:arrive 1.25s .08s backwards;left:7.2vw;top:48%;translate:0 -44%}
+#home #awakening h1{font-size:min(10.15vw,16.9svh);letter-spacing:-.06em;line-height:.846}
+#home #awakening h1 i{margin-left:.385em}
+#home #awakening article small,#journey article small{font-size:clamp(10px,.76vw,13px);letter-spacing:.22em;margin-bottom:4.4svh}
+#home .under{font-size:clamp(20px,1.6vw,28px);margin-top:5.7svh}
+header,.foot{font-size:clamp(10px,.76vw,13px);letter-spacing:.165em}
+header a:nth-child(2){width:clamp(195px,18vw,295px)}
+#home .foot{height:12svh}
+#home #journey article{animation:none;translate:0 -50%;left:7.2vw;top:49%}
+#home #journey .foot{pointer-events:none}
+#journey .foot a,#instruction{pointer-events:auto}
+#home #journey .under{margin:0}
+#journey .room{opacity:.42;mask-image:linear-gradient(105deg,#000,transparent 72%)}
+#journey .atelier{background:radial-gradient(ellipse at 70% 48%,transparent 21%,#ffeedb5c 62%,#ffe0cd91);z-index:0}
+#journey .caustic{opacity:.49}
+#journey #creation{opacity:1;mask-image:radial-gradient(ellipse min(31vw,50svh) min(28vw,46svh) at 68.1% 51.5%,black 77%,transparent);filter:brightness(1.044)}
+#halo{left:68.1%;top:51.5%;width:min(49vw,80svh);opacity:.73}
+#journey article,#journey .foot{opacity:var(--start)}
+#instruction{display:flex;align-items:center;gap:17px}
+#instruction button{font:22px C;letter-spacing:0;display:grid;place-items:center;border:1px solid #55142655;width:44px;height:44px;border-radius:50%;transition:background .35s,color .35s}
+#instruction button:hover{background:var(--wine);color:white}
+#degree{font-variant-numeric:tabular-nums;letter-spacing:.12em}
+#petal{position:absolute;width:110%;height:180%;z-index:3;filter:blur(5px);pointer-events:none}
+#moth{filter:drop-shadow(3px 7px 7px #79340e29)}
+#moth span:after{content:'';position:absolute;inset:0;mask:url(wing.webp) left center/auto 100% no-repeat;background:linear-gradient(123deg,transparent 13%,#fffceb 34%,#fff9 39%,#dbf7ff88 48%,transparent 67%);opacity:var(--glow)}
+#moth span:last-child:after{mask-position:right}
+#moth span:nth-child(2):after{display:none}
+#chapter{position:absolute;z-index:4;left:50%;bottom:6svh;translate:-50% 50%;display:flex;gap:14px;align-items:center;font:10px Arial;letter-spacing:.15em;pointer-events:none}
+#chapter em{width:7vw;height:1px;background:#63193138}
+#chapter em:before{content:'';display:block;background:currentColor;width:100%;height:1px;transform:scaleX(calc(.06 + var(--progress,0)*.94));transform-origin:left}
+#chapter span:last-child{opacity:calc(.5 + var(--progress,0)*.5)}
+#chapter span:first-child{opacity:calc(1 - var(--progress,0)*.55)}
+@media(max-width:760px){
+ header,.foot{font-size:9px;letter-spacing:.1em}
+ header a:nth-child(2){width:145px}
+ #home .photo{inset:29% 0 0;background-position:77% 50%;mask-image:linear-gradient(transparent,black 23%);transform-origin:54% 60%}
+ #awakening:before{background:linear-gradient(#fff8ec55,transparent 47%,transparent 86%,#fff0de99)}
+ #home #awakening article,#home #journey article{top:12svh;translate:none;left:0;right:0}
+ #home #awakening h1{font-size:min(18.5vw,9.5svh);line-height:.87}
+ #home #awakening h1 i{margin-left:.2em}
+ #home .under{font-size:19px;margin-top:2.6svh}
+ #home .foot{height:10svh;background:none}
+ #chapter{display:none}
+ #home #journey article small{font-size:9px;margin-bottom:2svh}
+ #home #journey h2{font-size:min(13vw,8svh)}
+ #home #journey .foot small{max-width:none}
+ #halo{left:50%;top:58%;width:min(94vw,56svh)}
+ #journey #creation{mask-image:radial-gradient(ellipse 55% 28% at 50% 58%,black 78%,transparent)}
+ #instruction{gap:9px;font-size:9px}
+ #instruction #degree{display:none}
+ #home #journey .under{font-size:17px}
+
+}
+@media(max-height:540px) and (orientation:landscape){
+ #home .photo{inset:0;background-position:66% center;mask:none}
+ #home #awakening article,#home #journey article{top:46%;translate:0 -45%;left:6%;right:auto;text-align:left}
+ #home #awakening h1,#home #journey h2{font-size:14svh}
+ #home #journey article small,#phrase,#chapter{display:none}
+ #home .foot{height:16svh}
+}
+@media(prefers-reduced-motion:reduce){#home{height:210svh}#light{top:110svh}}
+@media(min-width:761px) and (max-aspect-ratio:6/5){
+ #home .photo{background-position:61% center}
+ #home #awakening article{top:31%;left:5vw}
+ #home #awakening h1{font-size:10vw}
+ #home #awakening .under{margin-top:3svh}
+ #home #awakening article small{margin-bottom:2.5svh}
+}
+@media(max-width:760px) and (orientation:landscape){
+ #home #awakening article{top:48%;translate:0 -50%;left:6%;text-align:left}
+ #home #journey article{top:48%;translate:0 -50%;left:6%;text-align:left;width:38%}
+ #home #journey h2{font-size:9vw}
+ #home #journey h2 br{display:block}
+ #home .photo{inset:0;background-position:66% center;mask:none}
+ #halo{left:68.1%;top:51.5%;width:47vw}
+ #journey #creation{mask-image:radial-gradient(ellipse 32% 44% at 68% 51%,black 76%,transparent)}
+}
+@media(min-width:761px) and (max-aspect-ratio:6/5){
+ #home .photo{background-position:69% center;transform-origin:59% 62%}
+ #home #awakening article{top:25%}
+ #journey p{font-size:clamp(19px,2.25vw,24px);max-width:34vw}
+ #chapter{display:none}
+}
+@media(max-width:375px){
+ #home #journey .foot{padding:0 4%;height:13svh}
+ #home #journey .under{font-size:15px;white-space:nowrap}
+ #instruction{font-size:8px;letter-spacing:.07em;gap:6px;white-space:nowrap}
+ #home #awakening article{top:13svh}
+ #home #awakening .under{font-size:17px;margin-top:1.6svh}
+ header a:nth-child(2){width:128px}
+}
+#awakening .foot:focus-within{opacity:1!important}
