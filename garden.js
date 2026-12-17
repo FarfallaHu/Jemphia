@@ -1,5 +1,23 @@
 'use strict';
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),cl=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t,step=(x,a=0,b=1)=>{let t=cl((x-a)/(b-a));return t*t*(3-2*t)},TAU=2*Math.PI,{sin,cos}=Math,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Use direct, keyboard-accessible actions on the hosted preview, where
+// outbound anchors are rewritten after load. Keep native links in production.
+const previewShop=location.hostname.endsWith('.chatgpt.site');
+const storeUrl='https://www.etsy.com/shop/JemphiaJewelry';
+function setEtsy(link,url){
+ if(previewShop)link.dataset.etsy=url;
+ else link.href=url;
+}
+if(previewShop)for(const link of all('a[data-etsy]')){
+ setEtsy(link,storeUrl+(link.id==='shopGems'?'?section_id=61975320':''));
+ link.removeAttribute('href');
+ link.setAttribute('role','link');
+ link.tabIndex=0;
+ const follow=()=>window.open(link.dataset.etsy,'_blank','noopener');
+ link.addEventListener('click',follow);
+ link.addEventListener('auxclick',e=>{if(e.button===1)follow()});
+ link.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();link.click()}});
+}
 const menu=$('#menu');$('#index').onclick=()=>menu.showModal();menu.onclick=e=>{if(e.target.closest('a,button')||e.offsetX>menu.clientWidth)menu.close()};
 const intro=$('#home'),art=$('#journey'),sky=$('#departure'),gift=$('#gift'),worlds=all('.editorial a');
 const img=i=>{let a=new Image();a.src='seq/'+i+'.webp';return a},previews=Array.from({length:7},(_,i)=>img(i)),data=[],cache=new Map(),loading=[];
@@ -203,7 +221,7 @@ function prepareStory(i){
  const story=stories[i];
  $('#design').innerHTML=story.title;
  $('#subtitle').textContent=story.copy;
- $('#storyBuy').href=listings[storyRing()];
+ setEtsy($('#storyBuy'),listings[storyRing()]);
  films.style.setProperty('--wash',story.wash);
  clips.forEach((m,j)=>{
   m.classList.toggle('active',j===i);
@@ -254,7 +272,7 @@ function view(j){
 }
 function choose(k){
  ring=k;
- $('#listing').href=$('#giftBuy').href=listings[k];
+ for(const link of [$('#listing'),$('#giftBuy')])setEtsy(link,listings[k]);
  if(!prepared){
   prepared=true;
   $('#giftPhoto').style.setProperty('--gift-image',innerWidth<=760?'url(gift-small.webp)':'url(gift.webp)');
@@ -296,7 +314,7 @@ function preview(i){portraits.forEach((im,j)=>{if(i===j&&!im.src)im.src=im.datas
 $('#index').onclick=()=>{menu.showModal();preview(0)};
 const topBar=$('header');
  prepareStory(0);
- $('#listing').href=$('#giftBuy').href=listings[2];
+ for(const link of [$('#listing'),$('#giftBuy')])setEtsy(link,listings[2]);
 function scrollHeader(){topBar.classList.toggle('away',scrollY>innerHeight*.15)}
 addEventListener('scroll',scrollHeader);scrollHeader();
 
