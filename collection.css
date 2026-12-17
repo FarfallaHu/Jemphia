@@ -102,12 +102,12 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:1px solid curr
 
 /* Gemstone gallery */
 .gemNav{bottom:max(1.8svh,env(safe-area-inset-bottom))}
-.gemNav{position:absolute;inset-inline:0;text-align:center;pointer-events:none}
+.gemNav{position:absolute;z-index:2;inset-inline:0;text-align:center;pointer-events:none}
 .gemNav #controls,.gemNav #detail{position:static}
 #space:not(.dark) #shopGems{color:var(--wine)}
-#shopGems{display:inline-flex;align-items:center;gap:.65em;pointer-events:auto;min-height:44px;margin-top:clamp(0px,1svh,12px);color:#efd1b4;font:italic 20px C,serif;text-decoration:none}
-#shopGems span{font:14px Arial;transition:transform .25s}
-#shopGems:hover,#shopGems:focus-visible{color:#fff6ec}
+#shopGems{display:inline-flex;align-items:center;gap:.52em;pointer-events:auto;touch-action:manipulation;padding-inline:14px;min-height:48px;margin-top:clamp(0px,1svh,12px);color:#efd1b4;font:italic 20px C,serif;text-decoration:none}
+#shopGems span{display:flex;pointer-events:none;font:15px Arial;transition:transform .25s}
+#space.dark #shopGems:hover,#space.dark #shopGems:focus-visible{color:#fff6ec}
 #shopGems:hover span{transform:translate(2px,-2px)}
 @media(max-width:760px){#shopGems{font-size:18px}}
 @media(max-height:700px){#controls button,#cuts{margin-top:0}#shopGems{margin-top:0}.gemNav{bottom:env(safe-area-inset-bottom,0px)}}
@@ -290,8 +290,8 @@ header.night #appearance{color:var(--cream)}
 #menu:is([data-preview="4"],[data-preview="6"]) .close{color:#fff5e5;filter:drop-shadow(0 1px 2px #250815)}
 @media(prefers-reduced-motion:reduce){.portrait{transition:none}}
 
-.diagonal{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.09em;fill:none;stroke:currentColor;stroke-width:1.45}
-#menuShop .diagonal{width:.66em;height:.66em;vertical-align:baseline}
+.diagonal{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.09em;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linejoin:round;pointer-events:none}
+#menuShop .diagonal{width:.58em;height:.58em;vertical-align:.01em}
 @media(max-width:760px){
  #worlds{padding:clamp(60px,9svh,96px) 6vw}
  #worlds .caption h2{font-size:min(12vw,62px);line-height:1.08;letter-spacing:-.05em}

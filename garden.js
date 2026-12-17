@@ -13,7 +13,7 @@ if(previewShop)for(const link of all('a[data-etsy]')){
  link.removeAttribute('href');
  link.setAttribute('role','link');
  link.tabIndex=0;
- const follow=()=>window.open(link.dataset.etsy,'_blank','noopener');
+ const follow=()=>link.id==='shopGems'?location.assign(link.dataset.etsy):window.open(link.dataset.etsy,'_blank','noopener');
  link.addEventListener('click',follow);
  link.addEventListener('auxclick',e=>{if(e.button===1)follow()});
  link.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();link.click()}});
