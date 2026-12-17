@@ -25,4 +25,4 @@ header:not(.away)::before{background:none}
 }
 #journey{background:#f7e9db}
 #journey .room{opacity:.32}
-#journey .atelier{background:linear-gradient(90deg,#fff0e18a,transparent 55%)}
+#journey .atelier{background:linear-gradient(90deg,#fff0e18a,transparent 55%),#f7e9db}

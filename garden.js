@@ -112,7 +112,14 @@ function film({w,h,c},p,dt){
  for(let k=1;k<=3;k++){read(6,i+k);read(6,i-k)}
  const current=im?.naturalWidth?im:lastImage||previews[6];
  const m=w<=760&&h>w,x=w*(m?.5:.681),y=h*(m?.58:.515),s=Math.min(w*(m?1.08:.544),h*(m?.6:.88));
- if(current.naturalWidth&&current!==lastImage){c.clearRect(0,0,w,h);c.drawImage(current,x-s/2,y-s/2,s,s);lastImage=current}
+ if(current.naturalWidth&&current!==lastImage){
+  if(!lastImage){
+   studio.style.setProperty('--frame-radius',s*.497+'px');
+   studio.style.setProperty('--frame-x',x+'px');
+   studio.style.setProperty('--frame-y',y+'px');
+  }
+  c.clearRect(0,0,w,h);c.drawImage(current,x-s/2,y-s/2,s,s);lastImage=current;
+ }
  halo.style.setProperty('--turn',(rotation*250-125)+'deg');
  $('#degree').textContent=String(i+1).padStart(2,'0')+'　/　96';
 }

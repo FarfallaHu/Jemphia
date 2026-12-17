@@ -21,9 +21,10 @@ header a:nth-child(2){width:clamp(195px,18vw,295px)}
 #journey .foot a,#instruction{pointer-events:auto}
 #home #journey .under{margin:0}
 #journey .room{opacity:.42;mask-image:linear-gradient(105deg,#000,transparent 72%)}
-#journey .atelier{background:radial-gradient(ellipse at 70% 48%,transparent 21%,#ffeedb5c 62%,#ffe0cd91);z-index:0}
+#journey .atelier{background:radial-gradient(ellipse at 70% 48%,transparent 21%,#ffeedb5c 62%,#ffe0cd91),#fff9ef;z-index:0}
 #journey .caustic{opacity:.49}
-#journey #creation{opacity:1;mask-image:radial-gradient(ellipse min(31vw,50svh) min(28vw,46svh) at 68.1% 51.5%,black 77%,transparent);filter:brightness(1.044)}
+/* film() supplies the exact frame size and centre. The product stays inside 43%. */
+#journey #creation{opacity:1;filter:brightness(1.044);mask-image:radial-gradient(circle var(--frame-radius,0px) at var(--frame-x,68.1%) var(--frame-y,51.5%),black 87%,transparent 100%)}
 #halo{left:68.1%;top:51.5%;width:min(49vw,80svh);opacity:.73}
 #journey article,#journey .foot{opacity:var(--start)}
 #instruction{display:flex;align-items:center;gap:17px}
@@ -55,7 +56,7 @@ header a:nth-child(2){width:clamp(195px,18vw,295px)}
  #home #journey h2{font-size:min(13vw,8svh)}
  #home #journey .foot small{max-width:none}
  #halo{left:50%;top:58%;width:min(94vw,56svh)}
- #journey #creation{mask-image:radial-gradient(ellipse 55% 28% at 50% 58%,black 78%,transparent)}
+
  #instruction{gap:9px;font-size:9px}
  #instruction #degree{display:none}
  #home #journey .under{font-size:17px}
@@ -83,7 +84,7 @@ header a:nth-child(2){width:clamp(195px,18vw,295px)}
  #home #journey h2 br{display:block}
  #home .photo{inset:0;background-position:66% center;mask:none}
  #halo{left:68.1%;top:51.5%;width:47vw}
- #journey #creation{mask-image:radial-gradient(ellipse 32% 44% at 68% 51%,black 76%,transparent)}
+
 }
 @media(min-width:761px) and (max-aspect-ratio:6/5){
  #home .photo{background-position:69% center;transform-origin:59% 62%}

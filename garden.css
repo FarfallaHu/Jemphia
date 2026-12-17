@@ -99,10 +99,10 @@ body:has(dialog[open]){overflow:hidden}
 #journey .room{opacity:.46;mask-image:linear-gradient(100deg,#000,transparent 74%)}
 #journey article,#journey .foot{z-index:2;opacity:var(--start);pointer-events:none}
 #journey a{pointer-events:auto}
-#journey #creation{pointer-events:auto;touch-action:pan-y;cursor:ew-resize;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse min(30vw,48svh) min(25vw,40svh) at 67% 53%,black 75%,transparent);filter:brightness(1.048);opacity:var(--start)}
+#journey #creation{pointer-events:auto;touch-action:pan-y;cursor:ew-resize;mix-blend-mode:multiply}
 #halo{width:min(51vw,81svh);aspect-ratio:1;position:absolute;left:67%;top:53%;translate:-50% -50%;border-radius:100%;border:1px solid #bc864236;opacity:var(--start);transform:rotate(var(--turn))}
 #halo:before,#halo:after{content:'';position:absolute;inset:-6%;border-radius:100%;background:conic-gradient(from -14deg,#b17d3e77,transparent 9%,transparent 68%,#b17d3e66);mask:radial-gradient(closest-side,transparent 99.5%,black 99.8%)}
-#halo:after{inset:-15%;background:conic-gradient(transparent,#ffb2873b,transparent,#d19aff19,transparent,#ffce7a45,transparent);mask:radial-gradient(closest-side,transparent 54%,black 76%,transparent);filter:blur(10px)}
+#halo:after{opacity:.35;inset:-15%;background:conic-gradient(transparent,#ffb2873b,transparent,#d19aff19,transparent,#ffce7a45,transparent);mask:radial-gradient(closest-side,transparent 54%,black 76%,transparent);filter:blur(10px)}
 #halo span{position:absolute;left:50%;top:0;width:9px;height:9px;translate:-50% -50%;background:#bc8741;border-radius:100%;box-shadow:0 0 18px 5px #ffcf73}
 #journey h2{font-size:min(8.2vw,15svh)}
 .editorial video{object-fit:cover;width:100%;height:100%;opacity:0;transition:opacity .55s;pointer-events:none}
@@ -114,7 +114,7 @@ body:has(dialog[open]){overflow:hidden}
 #home .pin:before{background:linear-gradient(#fff9ee66,transparent 55%)}
 #home article{top:12%}#home h1{font-size:min(18.3vw,9.6svh)}
 #journey h2{font-size:13vw}#journey article{top:13%}
-#journey #creation{mask-image:radial-gradient(ellipse 51% 26% at 50% 59%,black 74%,transparent)}
+
 #halo{width:min(88vw,80svh);left:50%;top:59%}
 #journey .foot small{max-width:60%}#instruction span{display:block;margin-top:4px}
 }
