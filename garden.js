@@ -164,7 +164,7 @@ let selected=-1,lastFocus=0,zoom=0,turn=0,orbit=0,grab=null,drift=0,hover=-1,sha
 const cv=$('#cosmos'),tool=$('#controls'),detail=$('#detail');
 function button(parent,label,f){let b=document.createElement('button');b.textContent=label;b.onclick=f;parent.append(b);return b}
 function color(i){shade=i;all('#colors button').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)})}
-function focusOn(i){if(i>=0){const link=$('#match');link.hidden=i>1;link.innerHTML=(i?'See the Cocktail ring':'See the East–West ring')+' <b>↗</b>';link.onclick=()=>choose(i?3:variant);lastFocus=i;load(i);turn=0;color(i);$('#cutNo').textContent='Cut study　/　0'+(i+1);$('#detail h2').textContent=cuts[i]}selected=i;detail.hidden=i<0;tool.hidden=i>=0;drift=0;hover=-1}
+function focusOn(i){if(i>=0){const link=$('#match');link.hidden=i>1;link.replaceChildren(i?'See the Cocktail ring':'See the East–West ring', $('#giftBuy b').cloneNode(true));link.onclick=()=>choose(i?3:variant);lastFocus=i;load(i);turn=0;color(i);$('#cutNo').textContent='Cut study　/　0'+(i+1);$('#detail h2').textContent=cuts[i]}selected=i;detail.hidden=i<0;tool.hidden=i>=0;drift=0;hover=-1}
 cuts.forEach((n,i)=>{let b=button($('#cuts'),n,()=>{focusOn(i);$('#return').focus({preventScroll:true})});b.onpointerenter=()=>hover=i;b.onpointerleave=()=>hover=-1;let a=button($('#colors'),'',()=>color(i));a.style.background='linear-gradient(130deg,#fff,hsl('+hues[i]+' 72% 50%),#140c20)';a.setAttribute('aria-label',['Red','Blue','Pink','Champagne','Green','Violet'][i])});
 $('#return').onclick=()=>{const index=selected;focusOn(-1);$('#cuts').children[index]?.focus({preventScroll:true})};$('#more').onclick=()=>focusOn((selected+1)%6);
 addEventListener('keydown',e=>{if(selected<0)return;if(e.key==='Escape')focusOn(-1);if(e.key==='ArrowRight')turn+=3;if(e.key==='ArrowLeft')turn-=3});
@@ -308,11 +308,13 @@ let lensStart;
 panel.onpointerdown=e=>{lensStart=[e.clientX,e.clientY];if(panel.classList.contains('active'))panel.setPointerCapture(e.pointerId)};
 panel.onclick=e=>{if(e.detail&&lensStart&&Math.hypot(e.clientX-lensStart[0],e.clientY-lensStart[1])>9)return;inspect(!panel.classList.contains('active'));loupe(e)};
 panel.onpointermove=e=>{if(panel.classList.contains('active'))loupe(e)};
+const compactCollection=matchMedia('(max-width:760px)');
 worlds.forEach((a,i)=>{
  let film=document.createElement('video');film.src=[0,1,3][i]+'.mp4';film.muted=true;film.playsInline=true;film.loop=true;film.preload='none';film.setAttribute('aria-hidden','true');a.firstElementChild.append(film);
- const start=()=>{if(!reduce&&!navigator.connection?.saveData)film.play().then(()=>{if(!film.paused)film.classList.add('running')}).catch(()=>{})},stop=()=>{film.pause();film.classList.remove('running')};
+ const start=()=>{if(!compactCollection.matches&&!reduce&&!navigator.connection?.saveData)film.play().then(()=>{if(!film.paused)film.classList.add('running')}).catch(()=>{})},stop=()=>{film.pause();film.classList.remove('running')};
+ compactCollection.addEventListener('change',stop);
  a.onpointerenter=a.onfocus=start;a.onpointerleave=a.onblur=stop;
- new IntersectionObserver(([e])=>{if(!e.isIntersecting)stop();else if(innerWidth<=760)start()},{threshold:.46}).observe(a)
+ new IntersectionObserver(([e])=>{if(!e.isIntersecting)stop();},{threshold:.46}).observe(a)
 });
 const links=all('.folio a');
 const portraits=['peony.webp','seq/6.webp','9-1600.webp','seq/1.webp','6-1600.webp','gift.webp','duo.webp','alex.webp'].map((src,i)=>{
@@ -393,6 +395,6 @@ function render(now){
  if(sky.getBoundingClientRect().top<innerHeight*1.5){load(0);if(!jewelPhoto.src)jewelPhoto.src='4-1600.webp'}
  if(p!==null)cosmos(surfaces[2],t,p,dt);
  if(g!==null){prepareProducts();box(g)}
- if(!reduce)worlds.forEach((el,i)=>{let r=el.getBoundingClientRect(),u=step(r.top/innerHeight,.52,1.12);el.firstElementChild.style.transform='translateY('+u*(i+1)*26+'px)';el.firstElementChild.style.clipPath='inset(0 0 '+u*70+'% 0)'})
+ if(!reduce)worlds.forEach((el,i)=>{let r=el.getBoundingClientRect(),u=compactCollection.matches?0:step(r.top/innerHeight,.52,1.12);el.firstElementChild.style.transform='translateY('+u*(i+1)*26+'px)';el.firstElementChild.style.clipPath='inset(0 0 '+u*70+'% 0)'})
 }
 requestAnimationFrame(render);

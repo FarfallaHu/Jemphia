@@ -52,8 +52,8 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:1px solid curr
 #chapters button[aria-pressed=true]{border-color:currentColor}
 #motion{position:absolute;right:4vw;bottom:4.2svh;width:44px;font-size:18px}
 @media(max-width:760px){
- #shop{font-size:0;gap:0}
- #shop:after{content:'Etsy ↗';font:11px Arial;letter-spacing:.08em}
+ #shop{font:11px Arial;letter-spacing:.08em;gap:4px}
+ #shop>span>span{display:none}
  #menu .folio{top:64%}
  #menu .folio a,#menu .folio a:last-child{font-size:min(8.9vw,5.2svh);line-height:1.38}
  #menu .close{top:1.5svh}
@@ -289,3 +289,18 @@ header.night #appearance{color:var(--cream)}
 #menu:is([data-preview="1"],[data-preview="2"],[data-preview="3"],[data-preview="5"],[data-preview="7"],[data-preview="8"]) .close{color:var(--wine);filter:none}
 #menu:is([data-preview="4"],[data-preview="6"]) .close{color:#fff5e5;filter:drop-shadow(0 1px 2px #250815)}
 @media(prefers-reduced-motion:reduce){.portrait{transition:none}}
+
+.diagonal{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.09em;fill:none;stroke:currentColor;stroke-width:1.45}
+#menuShop .diagonal{width:.66em;height:.66em;vertical-align:baseline}
+@media(max-width:760px){
+ #worlds{padding:clamp(60px,9svh,96px) 6vw}
+ #worlds .caption h2{font-size:min(12vw,62px);line-height:1.08;letter-spacing:-.05em}
+ .editorial{display:grid;gap:clamp(44px,12vw,72px);max-width:440px;margin:clamp(32px,8vw,48px) auto 0}
+ .editorial a,.editorial a:nth-child(2){width:100%;margin:0;min-width:0}
+ .editorial div{aspect-ratio:1;isolation:isolate}
+ .editorial div img,.editorial a:hover img{width:182%;top:53%}
+ .editorial video{display:none}
+ .editorial small{display:block;margin:18px 0 5px;font-size:10px}
+ .editorial h3{position:relative;padding-right:.8em;font-size:clamp(32px,10vw,48px);line-height:1.14}
+ .editorial h3 b{position:absolute;right:0;top:50%;translate:0 -50%;display:flex;float:none;margin:0;font-size:.56em}
+}
