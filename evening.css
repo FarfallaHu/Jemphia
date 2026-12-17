@@ -9,7 +9,20 @@
 #listing:hover,#listing:focus-visible{background:var(--porcelain)}
 #menu .close{color:var(--porcelain);filter:drop-shadow(0 1px 2px #210e14)}
 .credit{border-color:#ebc6ba45}
-#awakening:before{background:linear-gradient(90deg,#ffe8d7b8,transparent 56%),linear-gradient(0deg,#ffe8d6b8,transparent 22%,transparent 77%,#ffead686)}
+#awakening,header:not(.away){color:var(--porcelain)}
+#awakening{background:#2e1723}
+header:not(.away)::before{background:none}
+#awakening:before{
+ background:linear-gradient(90deg,#21111df5,#391826cc 29%,transparent 67%),
+            linear-gradient(180deg,#210e1ed9,transparent 27%,transparent 69%,#28121ede);
+ opacity:clamp(0,1.55 - var(--progress,0)*4,1)
+}
+#awakening .down span{border-color:#fff1e395}
+#home.opening-night #chapter{color:var(--porcelain)}
+#home.opening-night #chapter em{background:#fff1e350}
+@media(max-width:760px) and (orientation:portrait){
+ #awakening:before{background:linear-gradient(#23131df5,#371725eb 29%,transparent 57%,transparent 78%,#2b1021db)}
+}
 #journey{background:#f7e9db}
 #journey .room{opacity:.32}
 #journey .atelier{background:linear-gradient(90deg,#fff0e18a,transparent 55%)}

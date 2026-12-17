@@ -235,3 +235,33 @@ body,header,#home,#gift,#films,#rings .product,.editorial div{color-scheme:only 
 .wordmark{display:block;width:100%;aspect-ratio:1920/819;background:currentColor;-webkit-mask:url(logo.svg) center/contain no-repeat;mask:url(logo.svg) center/contain no-repeat}
 #space.dark .prelude{color:#fff3e3}
 header:not(.away)::before{content:"";position:absolute;inset:0 calc(50% - 50vw) -40%;pointer-events:none;z-index:-1;background:linear-gradient(#fff3e585,transparent)}
+
+/* Appearance controls */
+#appearance{width:44px;height:44px;margin:0 auto 0 12px;justify-content:center;padding:0;background:none;box-shadow:none;pointer-events:auto}
+#appearance svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;fill:none;transition:transform .35s}
+#appearance:hover svg{transform:rotate(18deg)}
+header.night #appearance{color:var(--cream)}
+[data-theme=night] .moon,[data-theme=day] .sun{display:none}
+.modes{position:absolute;bottom:2svh;left:7vw;display:flex;gap:16px;align-items:center}
+.modes button{font:11px Arial;letter-spacing:.15em;text-transform:uppercase;min-width:44px;min-height:44px;position:relative}
+.modes button::after{content:"";position:absolute;bottom:8px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transition:transform .3s}
+.modes button:is([aria-pressed=true],:hover,:focus-visible)::after{transform:scaleX(1)}
+#menu .folio{top:51%}
+#menu .folio a{font-size:min(3.9vw,6svh)}
+@media(max-width:760px){
+ #appearance{margin-left:0}
+ #appearance svg{width:18px;height:18px}
+ header:not(.away) #index{justify-content:center}
+ #menu .folio{top:60%}
+ #menu .folio a,#menu .folio a:last-child{font-size:min(8.9vw,4.8svh)}
+ .modes{bottom:1svh}
+ header a:nth-child(2){width:min(37vw,145px)}
+}
+@media(max-width:365px){header:not(.away){left:2%;right:5%}header a:nth-child(2){width:33vw;left:51.6%}}
+@media(max-height:520px) and (orientation:landscape){
+ #menu .folio{top:47%}
+ #menu .folio a,#menu .folio a:last-child{font-size:5.3svh}
+ #menu>.wordmark{display:none}
+ .modes{bottom:0}
+}
+@media(prefers-reduced-motion:reduce){#appearance svg,.modes button::after{transition:none}}

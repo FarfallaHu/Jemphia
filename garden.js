@@ -18,7 +18,7 @@ if(previewShop)for(const link of all('a[data-etsy]')){
  link.addEventListener('auxclick',e=>{if(e.button===1)follow()});
  link.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();link.click()}});
 }
-const menu=$('#menu');$('#index').onclick=()=>menu.showModal();menu.onclick=e=>{if(e.target.closest('a,button')||e.offsetX>menu.clientWidth)menu.close()};
+const menu=$('#menu');$('#index').onclick=()=>menu.showModal();menu.onclick=e=>{if(e.target.closest('.modes'))return;if(e.target.closest('a,button')||e.offsetX>menu.clientWidth)menu.close()};
 const intro=$('#home'),art=$('#journey'),sky=$('#departure'),gift=$('#gift'),worlds=all('.editorial a');
 const img=i=>{let a=new Image();a.src='seq/'+i+'.webp';return a},previews=Array.from({length:7},(_,i)=>img(i)),data=[],cache=new Map(),loading=[];
 async function load(i){
@@ -347,7 +347,6 @@ for(const el of all('img[srcset], #photo'))el.addEventListener('error',()=>{
  if(el.hasAttribute('srcset'))el.removeAttribute('srcset')
 });
 
-const evening=matchMedia('(prefers-color-scheme: dark)');
 const darkPanels=[$('#worlds'),sky,$('#rings .copy'),$('footer')];
 function menuOverDark(){
  const x=innerWidth*.05+24;
@@ -364,7 +363,9 @@ function render(now){
  let a=progress(intro),p=progress(sky),g=progress(gift);
  opening(a,t,dt);
  updateStories(progress(films));
- topBar.classList.toggle('night',evening.matches?menuOverDark():p!==null&&p>.21&&sky.getBoundingClientRect().bottom>35);
+ const dusk=document.documentElement.dataset.theme==='night' && a!==null && a<.27;
+ intro.classList.toggle('opening-night',dusk);
+ topBar.classList.toggle('night',document.documentElement.dataset.theme==='night'?dusk||menuOverDark():p!==null&&p>.21&&sky.getBoundingClientRect().bottom>35);
  if(a!==null && a>.07)load(6);
  if(sky.getBoundingClientRect().top<innerHeight*1.5){load(0);if(!jewelPhoto.src)jewelPhoto.src='4-1600.webp'}
  if(p!==null)cosmos(surfaces[2],t,p,dt);
