@@ -76,24 +76,32 @@ studio.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){adjust(angle
 $('#prev').onclick=()=>adjust(angleOffset-8/95);
 $('#next').onclick=()=>adjust(angleOffset+8/95);
 
-function fly(w,h,t,p){
+let departing=false,exitPhase=0;
+function fly(w,h,t,p,dt){
+ // Finish the flight even if scrolling stops. Leave a dead band for trackpad bounce.
+ if(p>=.765)departing=true;
+ else if(p<.715)departing=false;
+ exitPhase=reduce?+departing:cl(exitPhase+dt*(departing?1.45:-1.8));
+ moth.hidden=exitPhase===1;
+ if(moth.hidden)return;
+ const lift=exitPhase*exitPhase;
  const m=w<=760&&h>w,leave=step(p,.025,.32),arc=step(p,.24,.59),settle=step(p,.57,.81);
  const u=cl((t-flight)/2.35),dance=sin(u*Math.PI)**2;
  let x=(m?.245:.465)+leave*(m?.48:.36)-arc*(m?.34:.29)+settle*(m?.32:.31);
  let y=(m?.49:.303)-.11*sin(leave*Math.PI)+leave*(m?.058:.076)-arc*(m?.12:.076)+.14*sin(arc*Math.PI);
  x+=dance*(x>.59?-.19:.18)+mx*.047+.008*sin(t*1.45);
  y+=dance*.12+.06*sin(u*TAU)+my*.045+.01*cos(t*1.85);
+ x+=lift*(m?.62:.42)+.026*sin(exitPhase*Math.PI);
+ y+=.036*sin(exitPhase*TAU)-.64*lift;
  const size=Math.min(w*(m?.29:.149),h*(m?.149:.23))*(1+.28*sin(leave*Math.PI)+.62*sin(arc*Math.PI)-.31*settle);
- const beat=(.5+.5*sin(t*4.85+1.24*sin(t*1.85)+p*23+dance*14))**1.8;
+ const beat=(.5+.5*sin(t*4.85+1.24*sin(t*1.85)+p*23+dance*14+exitPhase*11))**1.8;
  const flap=reduce?17:8+(46+attract*15)*beat;
- const bank=34+10*sin(t*.84)+44*leave-121*arc+88*settle+36*dance;
+ const bank=34+10*sin(t*.84)+44*leave-121*arc+88*settle+36*dance+12*sin(exitPhase*TAU);
  moth.style.width=size+'px';
  moth.style.transform='translate3d('+x*w+'px,'+y*h+'px,0) translate(-50%,-50%) rotate('+bank+'deg) perspective(690px) rotateX(22deg) rotateY('+(-12+10*mx)+'deg)';
  wingL.style.transform='rotateY('+flap+'deg)';
  wingR.style.transform='rotateY('+(-flap)+'deg)';
  moth.style.setProperty('--glow',(.1+beat*.34+attract*.2).toFixed(2));
- moth.style.opacity=1-step(p,.78,.89);
- moth.hidden=p>=.89;
 }
 // Pass the camera behind the broad centre of a single peony petal at shot .48.
 function curtain(h,p){
@@ -103,6 +111,33 @@ function curtain(h,p){
  if(petal.hidden)return;
  const x=-16+3.5*sin(travel*TAU);
  petal.style.transform='translate3d('+x+'%,'+(mix(1.04,-2.16,travel)*h)+'px,0)';
+}
+// The original 96 frames stay intact. Match ruby chroma to photos 3–5
+// at constant Rec.601 luma; leave neutrals, white glints and yellow gold alone.
+function rubyTone(bytes){
+ for(let k=0;k<bytes.length;k+=4){
+  const r=bytes[k],g=bytes[k+1],b=bytes[k+2],chroma=r-g;
+  if(chroma<=8||b<=g||r<=b)continue;
+  const weight=Math.min(1,(chroma-8)/18,(r-b)/12,(b-g)/6);
+  const blue=(.23*chroma-(b-g))*.9*weight;
+  const red=Math.min(chroma*.18*weight,255-r,(.587*g-.114*blue)/.299);
+  bytes[k]=r+red;
+  bytes[k+1]=g-(.299*red+.114*blue)/.587;
+  bytes[k+2]=b+blue;
+ }
+}
+const rubyBuffer=document.createElement('canvas');
+function renderRuby(im,buffer){
+ const w=im.naturalWidth,h=im.naturalHeight;
+ if(buffer.width!==w||buffer.height!==h){buffer.width=w;buffer.height=h}
+ const ctx=buffer.getContext('2d',{willReadFrequently:true});
+ ctx.drawImage(im,0,0);
+ try{
+  const frame=ctx.getImageData(0,0,w,h);
+  rubyTone(frame.data);
+  ctx.putImageData(frame,0,0);
+ }catch(error){if(error.name!=='SecurityError')throw error}
+ return buffer;
 }
 function film({w,h,c},p,dt){
  base=.37+.21*step(p,.55,1);
@@ -118,7 +153,7 @@ function film({w,h,c},p,dt){
    studio.style.setProperty('--frame-x',x+'px');
    studio.style.setProperty('--frame-y',y+'px');
   }
-  c.clearRect(0,0,w,h);c.drawImage(current,x-s/2,y-s/2,s,s);lastImage=current;
+  c.clearRect(0,0,w,h);c.drawImage(renderRuby(current,rubyBuffer),x-s/2,y-s/2,s,s);lastImage=current;
  }
  halo.style.setProperty('--turn',(rotation*250-125)+'deg');
  $('#degree').textContent=String(i+1).padStart(2,'0')+'　/　96';
@@ -157,7 +192,7 @@ function opening(p,t,dt){
  art.style.setProperty('--start',step(shot,.55,.707));
  $('#phrase').style.opacity=step(shot,.65,.76);
  curtain(h,shot);
- fly(w,h,t,shot);
+ fly(w,h,t,shot,dt);
 }
 const cuts=['Radiant','Oval','Pear','Marquise','Emerald','Round'],hues=[351,188,335,39,160,264];
 let selected=-1,lastFocus=0,zoom=0,turn=0,orbit=0,grab=null,drift=0,hover=-1,shade=0,spots=[],mouseX=-1,mouseY=-1;
@@ -279,6 +314,7 @@ function view(j){
 }
 function choose(k){
  ring=k;
+ $('#ringGuide').href=["toi-et-moi-sapphire-ring.html","east-west-alexandrite-ring.html","east-west-ruby-ring.html","paraiba-blue-sapphire-ring.html"][k];
  for(const link of [$('#listing'),$('#giftBuy')])setEtsy(link,listings[k]);
  if(!prepared){
   prepared=true;
@@ -328,6 +364,10 @@ function preview(i){
  portraits.forEach((frame,j)=>{
   const im=frame.firstElementChild;
   if(i===j&&!im.src){
+   if(j===1)im.onload=()=>{
+    frame.append(renderRuby(im,document.createElement('canvas')));
+    im.hidden=true;
+   };
    im.src=im.dataset.src;
    if([0,6,7].includes(i))frame.style.setProperty('--scene','url("'+im.dataset.src+'")');
   }

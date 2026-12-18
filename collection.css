@@ -282,7 +282,7 @@ header.night #appearance{color:var(--cream)}
 .portrait:nth-child(7) img{translate:-50% -50%;max-width:195cqw}
 .portrait:nth-child(8) img{translate:-66% -50%}
 .portrait:nth-child(2){background:linear-gradient(115deg,#fff3e2aa,#fff8f0dc 65%,#f3d6be88),url(sun.webp) center/cover}
-.portrait:nth-child(2) img{width:98cqmin;height:auto;translate:-45% -47%;mix-blend-mode:multiply;filter:brightness(1.044);mask-image:radial-gradient(closest-side at 45% 47%,#000 85%,transparent)}
+.portrait:nth-child(2) :is(img,canvas){inset:50% auto auto 50%;width:98cqmin;height:auto;translate:-45% -47%;mix-blend-mode:multiply;filter:brightness(1.044);mask-image:radial-gradient(closest-side at 45% 47%,#000 85%,transparent)}
 .portrait:is(:nth-child(3),:nth-child(5)) img{width:158cqmin;height:auto;translate:-50% -52.8%;mix-blend-mode:multiply;filter:brightness(1.04);mask-image:radial-gradient(closest-side,#000 63%,transparent)}
 .portrait:nth-child(4){background:radial-gradient(ellipse at center,#292339,#0b0911 77%)}
 .portrait:nth-child(4) img{object-fit:contain;scale:.68}
@@ -304,3 +304,7 @@ header.night #appearance{color:var(--cream)}
  .editorial h3{position:relative;padding-right:.8em;font-size:clamp(32px,10vw,48px);line-height:1.14}
  .editorial h3 b{position:absolute;right:0;top:50%;translate:0 -50%;display:flex;float:none;margin:0;font-size:.56em}
 }
+#ringGuide,.guides a{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+#ringGuide{display:inline-flex;align-items:center;min-height:44px;font:italic 18px C,serif;transition:translate var(--response)}
+#about .guides a{display:inline-block;padding-block:.22em}
+@media(hover:hover){#ringGuide:hover{translate:0 -2px}}
